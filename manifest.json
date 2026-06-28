@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "ASMR Audio Effect",
+  "version": "0.1.0",
+  "description": "Real-time audio effects for ASMR: reverb, spatial 3D, echo, and 30 immersive environment presets.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/effects/base-effect.js",
+        "content/impulse-response.js",
+        "content/effects/echo-delay.js",
+        "content/effects/reverb.js",
+        "content/effects/reverse-reverb.js",
+        "content/effects/lowpass-filter.js",
+        "content/effects/highpass-filter.js",
+        "content/effects/bass-boost.js",
+        "content/effects/treble-boost.js",
+        "content/effects/compressor.js",
+        "content/effects/chorus.js",
+        "content/effects/flanger.js",
+        "content/effects/phaser.js",
+        "content/effects/tremolo.js",
+        "content/effects/vibrato.js",
+        "content/effects/dreamy.js",
+        "content/effects/tape-wow-flutter.js",
+        "content/effects/bitcrusher.js",
+        "content/effects/granular.js",
+        "content/effects/spectral-freeze.js",
+        "content/effects/pitch-shift.js",
+        "content/effects/slowed.js",
+        "content/effects/stereo-widener.js",
+        "content/effects/mono-pan.js",
+        "content/stereo-mirror.js",
+        "content/spatial-cocoon.js",
+        "content/presets.js",
+        "content/audio-engine.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["worklets/*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
